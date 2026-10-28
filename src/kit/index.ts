@@ -83,3 +83,13 @@ export { TextScramble, type TextScrambleProps } from './TextScramble/TextScrambl
 export { TiltCard, type TiltCardProps } from './TiltCard/TiltCard'
 export { WordRotate, type WordRotateProps } from './WordRotate/WordRotate'
 export { registerProperty } from './lib/registerProperty'
+
+// Batch 4 — backlog picks (Fancy Components + Awwwards 2026 trends), re-implemented from scratch.
+export { GooeyActions, type GooeyAction, type GooeyActionsProps } from './GooeyActions/GooeyActions'
+export { GravityTags, type GravityTag, type GravityTagsProps } from './GravityTags/GravityTags'
+export { PixelReveal, type PixelRevealProps } from './PixelReveal/PixelReveal'
+export { TextOnPath, type TextOnPathProps } from './TextOnPath/TextOnPath'
+export { CURVES, type CurveName } from './TextOnPath/paths'
+export { SoundProvider, SoundToggle, type SoundProviderProps } from './UiSound/UiSound'
+export { useUiSound, type SoundContextValue } from './UiSound/SoundContext'
+export { playSound, type SoundName } from './UiSound/synth'

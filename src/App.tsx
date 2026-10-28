@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { CoconutChunk, CoconutHalf, Droplet, Leaf, MilkBottle } from './demo/ParallaxArt'
 import { Batch2DesignTechie } from './demo/Batch2DesignTechie'
 import { Batch3Community } from './demo/Batch3Community'
+import { Batch4Backlog } from './demo/Batch4Backlog'
 import { Batch2Wearebrand } from './demo/Batch2Wearebrand'
 import { DemoCard, GroupBanner, SectionHeader } from './demo/layout'
 import { BATCH_2_START, GROUPS, numberOf } from './demo/sections'
@@ -60,7 +61,7 @@ export default function App() {
           <span className="text-emerald-400">Fast on every device.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-white/70">
-          Sixteen components from each Instagram designer, twenty from the wider design community, plus two
+          Sixteen components from each Instagram designer, twenty-five from the wider design community, plus two
           foundations. Use the tier links in the last section to see how everything degrades on low-end phones.
         </p>
         <nav className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -343,6 +344,8 @@ export default function App() {
       {/* ───────────────────────── Part 3: wider design community ───────────────────────── */}
       <GroupBanner index={2} />
       <Batch3Community />
+      <BatchDivider label="New in batch 4: backlog picks" />
+      <Batch4Backlog />
 
       {/* ───────────────────────── Foundations ───────────────────────── */}
       <GroupBanner index={3} />
@@ -382,10 +385,10 @@ export default function App() {
   )
 }
 
-function BatchDivider() {
+function BatchDivider({ label = 'New in batch 2' }: { label?: string }) {
   return (
     <div className="mx-auto mt-24 max-w-5xl px-4 md:px-8">
-      <p className="border-t border-emerald-400/30 pt-4 font-mono text-sm text-emerald-400">New in batch 2 ↓</p>
+      <p className="border-t border-emerald-400/30 pt-4 font-mono text-sm text-emerald-400">{label} ↓</p>
     </div>
   )
 }

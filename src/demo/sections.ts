@@ -68,6 +68,11 @@ export const GROUPS = [
       ['horizontal-gallery', 'HorizontalGallery'],
       ['expand-gallery', 'ExpandGallery'],
       ['sticky-footer-reveal', 'StickyFooterReveal'],
+      ['text-on-path', 'TextOnPath'],
+      ['gooey-actions', 'GooeyActions'],
+      ['pixel-reveal', 'PixelReveal'],
+      ['gravity-tags', 'GravityTags'],
+      ['ui-sound', 'SoundProvider'],
     ],
   },
   {

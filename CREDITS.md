@@ -27,22 +27,29 @@ libraries forbid redistributing their components in a kit (see the licence colum
 | [Aceternity UI](https://ui.aceternity.com/licence) | Proprietary: end products OK, **no redistribution of components** | Nothing taken. Listed so nobody pastes it in. |
 | [Uiverse](https://uiverse.io) | MIT (per element) | Not used yet; good source for buttons/loaders |
 
+## Batch 4: backlog picks (built 2026-10-28)
+
+| Source | Inspired |
+|---|---|
+| Fancy Components "Text Along Path" / "Marquee Along SVG Path" | TextOnPath |
+| Fancy Components "Gooey SVG Filter" | GooeyActions |
+| Fancy Components "Pixelate SVG Filter" | PixelReveal (done on canvas: SVG pixelation is unreliable in Safari) |
+| Fancy Components "Gravity" | GravityTags (own ~100-line physics step instead of matter.js) |
+| Awwwards 2026 trend "sound as feedback" | SoundProvider / SoundToggle / useUiSound (Web Audio, off by default) |
+
 Browser-API guidance: Google Chrome's *modern-web-guidance* guides `same-document-transitions`
-(ExpandGallery), `interactive-content-reveal` (CursorReveal, GlowCard) and `motion`.
+(ExpandGallery), `interactive-content-reveal` (CursorReveal, GlowCard), `motion`, `drag`
+(GravityTags) and `menu` (GooeyActions is a disclosure of links, not a `role="menu"`).
 
 ## Researched but not built yet (next batches)
 
 | Idea | Seen at | Why it's interesting / notes |
 |---|---|---|
-| Gravity / physics tags you can drag | Fancy Components "Gravity" | Playful skills/services section; needs a tiny physics step |
 | Explorable draggable canvas (scattered work map) | Awwwards trend 2026 | Portfolio "map" instead of a grid |
-| Text along an SVG path / marquee along a path | Fancy Components | Brand curves, stamps |
-| Gooey / pixelate SVG filters | Fancy Components | Blob buttons, pixel reveals |
 | Variable-font cursor proximity text | Fancy Components | Needs a variable font |
 | Scroll-driven 3D image tube | Codrops (Feb 2026, R3F) | WebGL; would reuse our lazy three.js chunk |
 | Shader image reveal gallery | Codrops (Feb 2026) | WebGL; heavy, high tier only |
 | Fluid glass / liquid chrome backgrounds | React Bits | WebGL shaders |
-| UI sound feedback (soft clicks) | Awwwards trends 2026 | Must be opt-in and muted by default |
 | Tiny playable 3D planet hero | "Messenger" (Awwwards Developer Site of the Year 2025) | Ambitious: a whole-site concept |
 
 Deliberately **not** adopted: smooth-scroll libraries (Lenis, Locomotive). Many award sites use

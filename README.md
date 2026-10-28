@@ -1,8 +1,8 @@
 # Components Kit
 
 Reusable React components for building one "signature moment" per site that stays fast on
-low-end phones. There are **52 style components**: 16 from each of two designers studied on
-Instagram (@w.wearebrand and @design.techie), 20 from the wider design community (Magic UI,
+low-end phones. There are **57 style components**: 16 from each of two designers studied on
+Instagram (@w.wearebrand and @design.techie), 25 from the wider design community (Magic UI,
 Motion Primitives, React Bits, Fancy Components, Cuberto, OFF+BRAND, Codrops), plus
 **2 foundations** that fix the weaknesses their
 commenters pointed out: no scroll-jacking, device-aware fallbacks, and a call to action that
@@ -105,13 +105,20 @@ to run but are motion that some users find uncomfortable.
 | 50 | `HorizontalGallery` | Vertical scroll moves a pinned row sideways | Codrops | Swipeable row |
 | 51 | `ExpandGallery` | Thumbnail morphs to full screen (View Transitions) | Codrops, Motion Primitives | Instant swap |
 | 52 | `StickyFooterReveal` | Page lifts away to uncover the footer | Fancy Components | Same (no motion) |
+| 53 ✚ | `TextOnPath` | Text on a curve: ribbon, arc, stamp; static, looping or scroll-driven | Fancy Components | Static |
+| 54 ✚ | `GooeyActions` | Button that melts into WhatsApp / Call / M-Pesa bubbles | Fancy Components | No goo |
+| 55 ✚ | `PixelReveal` | Image sharpens from chunky pixels (on view or hover) | Fancy Components | Sharp image |
+| 56 ✚ | `GravityTags` | Tags fall, pile up, can be grabbed and thrown | Fancy Components | Wrapped list (also low tier) |
+| 57 ✚ | `SoundProvider` + `useUiSound` | Opt-in synthesized UI sounds, off by default | Awwwards 2026 trend | n/a (user choice) |
+
+✚ = batch 4 (backlog picks).
 
 ### Foundations
 
 | # | Component | What it is |
 |---|---|---|
-| 53 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
-| 54 | `useDeviceTier` | Decides low / mid / high for everything above |
+| 58 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
+| 59 | `useDeviceTier` | Decides low / mid / high for everything above |
 
 ## Foundations
 
@@ -325,6 +332,25 @@ Notes:
 - `CustomCursor` never hides the system cursor, and `MagneticButton`/`TiltCard`/`ImageTrail` ignore touch, so scrolling on phones is never hijacked.
 - `ExpandGallery` uses the View Transitions API (Baseline since Oct 2025) and moves focus to the detail
   heading and back to the thumbnail, as the transition doesn't manage focus itself.
+
+## Batch 4: quick usage
+
+```tsx
+<TextOnPath text="Fresh daily · Baked in Nairobi" path="wave" motion="loop" stroke="#f59e0b" />
+<TextOnPath text="Tamu Bakery · Since 1987" path="arc" />            {/* presets: wave, arc, smile, circle — or your own path */}
+<GooeyActions label="Contact options" actions={[{ label: 'WhatsApp us', href: whatsappHref(phone), icon: <ChatIcon /> }]} />
+<PixelReveal src="/drop.jpg" alt="New sneaker drop" trigger="hover" />
+<GravityTags label="Services" tags={[{ label: 'Knotless braids', color: '#db2777' }]} />
+
+// Sounds: wrap the app once, put the toggle somewhere visible, then play in handlers.
+<SoundProvider><Header><SoundToggle /></Header>…</SoundProvider>
+const { play } = useUiSound()
+<button onClick={() => { play('success'); submit() }}>Book</button>   // click, tick, pop, whoosh, success, error
+```
+
+Notes:
+- Sounds are **off until the visitor turns them on**, and the choice is saved per device. Never auto-play.
+- `GravityTags` only blocks touch-scrolling on the tags themselves, so phones can still scroll past the box.
 
 ### Shared hooks
 - `useScrollProgress(ref, cb, { mode })`: 0..1 progress through a section using native scroll.
