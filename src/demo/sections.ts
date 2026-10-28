@@ -94,6 +94,22 @@ export const GROUPS = [
     ],
   },
   {
+    title: 'The research backlog',
+    blurb: 'Big-swing pieces: explorable maps, shaders, a tiny planet, koi and camera-driven motion. Use one per site.',
+    items: [
+      ['explore-canvas', 'ExploreCanvas'],
+      ['proximity-text', 'ProximityText'],
+      ['image-tube', 'ImageTube'],
+      ['shader-reveal', 'ShaderReveal'],
+      ['liquid-background', 'LiquidBackground'],
+      ['planet-hero', 'PlanetHero'],
+      ['notes-pyramid', 'NotesPyramid'],
+      ['scan-reveal', 'ScanReveal'],
+      ['koi-pond', 'KoiPond'],
+      ['motion-orb', 'MotionOrb'],
+    ],
+  },
+  {
     title: 'Foundations',
     blurb: 'The conversion and performance fixes every page uses.',
     items: [

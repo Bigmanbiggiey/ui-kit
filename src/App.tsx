@@ -4,6 +4,7 @@ import { Batch2DesignTechie } from './demo/Batch2DesignTechie'
 import { Batch3Community } from './demo/Batch3Community'
 import { Batch4Backlog } from './demo/Batch4Backlog'
 import { Batch5Builders } from './demo/Batch5Builders'
+import { Batch6Backlog } from './demo/Batch6Backlog'
 import { Batch2Wearebrand } from './demo/Batch2Wearebrand'
 import { DemoCard, GroupBanner, SectionHeader } from './demo/layout'
 import { BATCH_2_START, GROUPS, numberOf } from './demo/sections'
@@ -63,9 +64,10 @@ export default function App() {
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-white/70">
           Sixteen components from each of the first two Instagram designers, twenty-five from the wider design
-          community, twelve from four builder accounts, plus two foundations. Use the tier links in the last section to see how everything degrades on low-end phones.
+          community, twelve sections from four builder accounts, ten big-swing pieces from the research backlog, plus
+          two foundations. Use the tier links in the last section to see how everything degrades on low-end phones.
         </p>
-        <nav className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+        <nav className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {GROUPS.map((g, gi) => (
             <div key={g.title}>
               <p className="mb-2 text-sm text-white/50">{g.title}</p>
@@ -352,8 +354,12 @@ export default function App() {
       <GroupBanner index={3} />
       <Batch5Builders />
 
-      {/* ───────────────────────── Foundations ───────────────────────── */}
+      {/* ───────────────────────── Part 5: research backlog (batch 6) ───────────────────────── */}
       <GroupBanner index={4} />
+      <Batch6Backlog />
+
+      {/* ───────────────────────── Foundations ───────────────────────── */}
+      <GroupBanner index={5} />
 
       <section id="sticky-cta">
         <SectionHeader id="sticky-cta" name="<StickyCTA>">

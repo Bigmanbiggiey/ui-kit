@@ -50,24 +50,30 @@ Browser-API guidance: Google Chrome's *modern-web-guidance* guides `same-documen
 | [@hamzahbuilds](https://www.instagram.com/hamzahbuilds/) (sites for detailers, roofers, repair shops) | "Every lead you don't answer" reel; detailing hero with a docked booking/price widget; AI-search (GEO) pages | MessageFlood, InstantQuote |
 | [@thechriscordero](https://www.instagram.com/thechriscordero/) (AI educator) | Mostly AI-video tooling, not UI. One useful idea: a pack of state orbs (thinking, loading, idle, error) | AgentStatus |
 
-Ideas seen but not built yet: Sillage's scent "notes pyramid" (top/heart/base breakdown), Tend's
-magazine-cover plant scan screen, a 3D mascot/koi following the cursor and a hand-tracked orb (both WebGL
-or camera-based), and @hamzahbuilds' advice that AI crawlers don't run JavaScript, so key copy must be
-in the server HTML (worth a pre-rendering note when we ship sites built with this kit).
+Leftover ideas from this batch were built in batch 6 (NotesPyramid, ScanReveal, KoiPond, MotionOrb), and
+@hamzahbuilds' point that AI crawlers don't run JavaScript became the "AI search and crawlers" section of the README.
 
 Browser-API guidance: *modern-web-guidance* `sms-otp-form` (CodeInput: single input, `type="text"` +
 `inputmode="numeric"`, hint above the field, WebOTP aborted on submit/unmount, `requestSubmit()`).
 
-## Researched but not built yet (next batches)
+## Batch 6: the research backlog (built 2026-10-28)
 
-| Idea | Seen at | Why it's interesting / notes |
-|---|---|---|
-| Explorable draggable canvas (scattered work map) | Awwwards trend 2026 | Portfolio "map" instead of a grid |
-| Variable-font cursor proximity text | Fancy Components | Needs a variable font |
-| Scroll-driven 3D image tube | Codrops (Feb 2026, R3F) | WebGL; would reuse our lazy three.js chunk |
-| Shader image reveal gallery | Codrops (Feb 2026) | WebGL; heavy, high tier only |
-| Fluid glass / liquid chrome backgrounds | React Bits | WebGL shaders |
-| Tiny playable 3D planet hero | "Messenger" (Awwwards Developer Site of the Year 2025) | Ambitious: a whole-site concept |
+| Idea | Seen at | Built as | How we kept it light |
+|---|---|---|---|
+| Explorable draggable canvas | Awwwards trend 2026 | ExploreCanvas | DOM + transforms; full-screen dialog on touch so it never traps scrolling |
+| Variable-font cursor proximity text | Fancy Components | ProximityText | One variable font (Roboto Flex), letter centres measured once per resize |
+| Scroll-driven 3D image tube | Codrops (Feb 2026, R3F) | ImageTube | CSS 3D instead of WebGL |
+| Shader image reveal gallery | Codrops (Feb 2026) | ShaderReveal | Raw WebGL fragment shader (`lib/webgl.ts`), no three.js |
+| Fluid glass / liquid chrome backgrounds | React Bits | LiquidBackground | Raw WebGL at 1/3 to 1/2 resolution, paused off screen |
+| Tiny playable 3D planet hero | "Messenger" (Awwwards DSOTY 2025) | PlanetHero | Reuses the lazy three.js chunk; about 4 KB of its own |
+| Scent notes pyramid | @ose.builds (Sillage) | NotesPyramid | CSS clip-path |
+| Plant scan screen | @ose.builds (Tend) | ScanReveal | CSS + Web Animations |
+| Cursor-following 3D koi | @ose.builds | KoiPond | 2D canvas, procedural spine, no model |
+| Hand-controlled orb | @ose.builds | MotionOrb | Frame-difference motion on 64×48 greyscale, no ML model |
+
+## Researched but not built yet
+
+Nothing from the backlog is left. New ideas go here as they come in.
 
 Deliberately **not** adopted: smooth-scroll libraries (Lenis, Locomotive). Many award sites use
 them, but they take over native scrolling, which breaks our "never hijack scroll" rule and was the

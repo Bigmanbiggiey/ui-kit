@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="sea" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset=".7" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </radialGradient>
+    <clipPath id="ball"><circle cx="300" cy="300" r="230"/></clipPath>
+  </defs>
+  <circle cx="300" cy="300" r="230" fill="url(#sea)"/>
+  <g clip-path="url(#ball)" fill="#65a30d">
+    <path d="M150 170 C 220 120 300 150 320 210 C 340 270 280 300 240 330 C 200 360 140 340 120 290 C 100 240 110 200 150 170 Z"/>
+    <path d="M360 330 C 420 300 500 330 520 390 C 540 450 480 500 420 490 C 360 480 330 430 340 390 C 345 360 350 340 360 330 Z"/>
+    <path d="M380 120 C 420 100 470 120 470 160 C 470 200 420 210 390 190 C 360 170 355 135 380 120 Z"/>
+  </g>
+  <g fill="#166534">
+    <path d="M200 230 l10 -24 l10 24 z M230 260 l10 -24 l10 24 z M420 410 l10 -24 l10 24 z M450 380 l10 -24 l10 24 z"/>
+  </g>
+  <g fill="#f43f5e">
+    <circle cx="250" cy="250" r="9"/><circle cx="430" cy="430" r="9"/><circle cx="420" cy="150" r="9"/>
+  </g>
+  <circle cx="300" cy="300" r="230" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="3"/>
+</svg>

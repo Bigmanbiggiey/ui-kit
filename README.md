@@ -1,15 +1,16 @@
 # Components Kit
 
 Reusable React components for building one "signature moment" per site that stays fast on
-low-end phones. There are **70 style components** in 69 playground sections: 16 from each of
+low-end phones. There are **80 style components** in 79 playground sections: 16 from each of
 two designers studied on Instagram (@w.wearebrand and @design.techie), 25 from the wider design
 community (Magic UI, Motion Primitives, React Bits, Fancy Components, Cuberto, OFF+BRAND, Codrops),
-13 from four builder accounts (@ose.builds, @hamzahbuilds, @thecreativedudes, @thechriscordero), plus
+13 from four builder accounts (@ose.builds, @hamzahbuilds, @thecreativedudes, @thechriscordero),
+10 big-swing pieces from the research backlog, plus
 **2 foundations** that fix the weaknesses their
 commenters pointed out: no scroll-jacking, device-aware fallbacks, and a call to action that
 is always one tap away.
 
-Stack: React 19 · TypeScript · Tailwind 4 · Vite. Only `Product3DHero` and `RouteGlobe` need
+Stack: React 19 · TypeScript · Tailwind 4 · Vite. Only `Product3DHero`, `RouteGlobe` and `PlanetHero` need
 extra packages (three, @react-three/fiber, @react-three/drei), and both lazy-load them.
 
 ```bash
@@ -131,12 +132,27 @@ to run but are motion that some users find uncomfortable.
 | 68 | `InstantQuote` | Vehicle × package × add-ons → live price → WhatsApp booking | @hamzahbuilds (detailing) | Same |
 | 69 | `AgentStatus` | AI status orb per state: thinking, searching, listening, working, done, error | @thechriscordero (orb packs) | Still orb |
 
+### Research backlog (batch 6): big-swing pieces, one per site at most
+
+| # | Component | What it is | Seen at | Low-tier version |
+|---|---|---|---|---|
+| 70 | `ExploreCanvas` | Portfolio as a draggable map; arrow keys, Tab glides to cards; full screen on phones | Awwwards 2026 trend | Same (drag is cheap) |
+| 71 | `ProximityText` | Letters swell as the pointer nears (variable-font axes) | Fancy Components | Resting weight |
+| 72 | `ImageTube` | Fly through a tunnel of images on scroll (CSS 3D, no WebGL) | Codrops 2026 | Image grid |
+| 73 | `ShaderReveal` | Noisy glowing-edge burn from one image to another (raw WebGL) | Codrops shader galleries | Crossfade |
+| 74 | `LiquidBackground` | Folding liquid-chrome / silk shader background | React Bits | CSS gradient |
+| 75 | `PlanetHero` | Tiny low-poly planet; drag to spin, pick a place and it turns to face you (three.js, lazy) | "Messenger", Awwwards DSOTY 2025 | Poster + place list |
+| 76 | `NotesPyramid` | Layered breakdown (fragrance notes, tasting notes, routines) with wear timeline | @ose.builds (Sillage) | Same |
+| 77 | `ScanReveal` | Scan-to-identify moment: brackets, sweep, spots, answer card | @ose.builds (Tend) | Answer shown |
+| 78 | `KoiPond` | Koi that swim, follow the cursor and dart to taps (2D canvas) | @ose.builds (3D koi) | Still frame |
+| 79 | `MotionOrb` | Orb follows the pointer, or your hand via opt-in on-device camera motion | @ose.builds (hand-controlled site) | Still orb, no camera |
+
 ### Foundations
 
 | # | Component | What it is |
 |---|---|---|
-| 70 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
-| 71 | `useDeviceTier` | Decides low / mid / high for everything above |
+| 80 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
+| 81 | `useDeviceTier` | Decides low / mid / high for everything above |
 
 ## Foundations
 
@@ -407,6 +423,37 @@ Notes:
   a code over several inputs: it breaks SMS autofill and paste. Always verify codes **on the server** too.
 - `DotWave` only asks for the microphone when the visitor taps its button, and processes audio on the device.
 - `MessageFlood` is a story device. Don't present the messages as real customer data unless they are.
+
+## Batch 6: quick usage
+
+```tsx
+<ExploreCanvas label="Our projects" items={[{ id: 'a', x: 400, y: 300, content: <a href="/work/a">…</a> }]} world={{ w: 2400, h: 1600 }} />
+<ProximityText as="h2" text="Type that leans in" from={{ wght: 300 }} to={{ wght: 1000 }} />  // load a variable font first
+<ImageTube images={photos}><h2>400 projects</h2></ImageTube>
+<ShaderReveal from={{ src: before, alt: 'Old site' }} to={{ src: after, alt: 'New site' }} trigger="hover" />
+<LiquidBackground colors={['#0b0b12', '#4c1d95', '#f0abfc']}><Hero /></LiquidBackground>
+<PlanetHero label="Branches" fallback={<img src="/planet.png" alt="" />} markers={[{ id: 'nbo', label: 'Nairobi', lat: -1.29, lng: 36.82 }]} />
+<NotesPyramid label="Notes" tiers={[{ id: 'top', label: 'Top', notes: ['Bergamot'], color: '#fcd34d', hours: 1 }, …]} />
+<ScanReveal image={{ src: '/plant.jpg', alt: 'Monstera' }} points={[{ x: 80, y: 50 }]} result={<Diagnosis />} />
+<KoiPond label="Koi in a pond"><Hero /></KoiPond>
+<MotionOrb><h2>Wave hello</h2></MotionOrb>
+```
+
+Notes:
+- **One big-swing piece per page.** These are the heaviest in the kit; pair one with plain sections.
+- `ShaderReveal` images must be same-origin or CORS-enabled (WebGL can't read other sites' images otherwise).
+- `MotionOrb` and `DotWave` only touch the camera/mic after a tap, process on the device, and switch off when scrolled away.
+- `ExploreCanvas` never captures touch scrolling inline; phones get a full-screen `<dialog>` to explore.
+
+## AI search and crawlers (read before shipping)
+
+ChatGPT's and other AI crawlers mostly **don't run JavaScript**. Anything that only exists after React
+renders (headlines, services, prices, address, opening hours) is invisible to them, and to some
+search previews. When a site built with this kit needs to be found:
+- Pre-render pages (Vite SSG/SSR, or a framework like Next/Astro), so the HTML that's sent contains the copy.
+- Keep the key facts in plain HTML text near the top, not inside canvas, WebGL, images or `aria-hidden` art.
+- Add `LocalBusiness` JSON-LD in the server HTML (name, address, phone, hours, price range).
+- Every effect here keeps its words in the DOM (sr-only text, real headings), so pre-rendering picks them up.
 
 ### Shared hooks
 - `useScrollProgress(ref, cb, { mode })`: 0..1 progress through a section using native scroll.

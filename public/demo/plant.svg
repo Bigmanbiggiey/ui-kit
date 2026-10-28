@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe9dc"/>
+      <stop offset="1" stop-color="#d9cfbb"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4d7c3a"/>
+      <stop offset="1" stop-color="#1f4d25"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b85c38"/>
+      <stop offset=".5" stop-color="#d9774b"/>
+      <stop offset="1" stop-color="#9c4a2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#wall)"/>
+  <rect y="820" width="800" height="180" fill="#c8b998"/>
+  <!-- stems -->
+  <g stroke="#2f5d2a" stroke-width="10" fill="none" stroke-linecap="round">
+    <path d="M400 740 C 390 600 300 520 230 430"/>
+    <path d="M400 740 C 410 580 480 480 570 400"/>
+    <path d="M400 740 C 400 560 390 420 400 300"/>
+    <path d="M400 740 C 380 640 300 640 210 620"/>
+    <path d="M400 740 C 430 650 520 640 600 610"/>
+  </g>
+  <!-- monstera-style leaves with splits -->
+  <g fill="url(#leaf)">
+    <path d="M230 430 C 120 420 90 300 170 250 C 240 210 320 260 310 340 C 300 400 270 425 230 430 Z"/>
+    <path d="M570 400 C 690 400 720 280 640 230 C 560 190 480 250 495 330 C 505 380 530 400 570 400 Z"/>
+    <path d="M400 300 C 300 290 290 160 360 120 C 420 90 500 130 490 210 C 482 270 450 300 400 300 Z"/>
+    <path d="M210 620 C 110 640 70 540 130 500 C 190 465 260 510 255 570 C 250 600 235 615 210 620 Z"/>
+    <path d="M600 610 C 700 630 740 530 680 490 C 620 455 550 500 555 560 C 560 590 575 605 600 610 Z"/>
+  </g>
+  <!-- leaf splits (wall colour) -->
+  <g stroke="#e8e1d1" stroke-width="7" stroke-linecap="round">
+    <path d="M150 290 L 215 330 M135 345 L 210 365 M165 395 L 225 395"/>
+    <path d="M660 270 L 590 320 M680 330 L 600 350 M650 385 L 590 380"/>
+    <path d="M345 145 L 400 200 M330 205 L 395 235 M360 265 L 405 265"/>
+  </g>
+  <!-- a yellowing leaf (the "problem" the scan finds) -->
+  <path d="M600 610 C 700 630 740 530 680 490 C 650 472 620 476 600 490 C 590 540 590 580 600 610 Z" fill="#c9b03b" opacity=".85"/>
+  <!-- pot -->
+  <path d="M290 730 L 510 730 L 480 900 L 320 900 Z" fill="url(#pot)"/>
+  <rect x="275" y="715" width="250" height="35" rx="8" fill="#a8502f"/>
+</svg>
