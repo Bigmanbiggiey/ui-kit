@@ -1,9 +1,10 @@
 # Components Kit
 
 Reusable React components for building one "signature moment" per site that stays fast on
-low-end phones. There are **57 style components**: 16 from each of two designers studied on
-Instagram (@w.wearebrand and @design.techie), 25 from the wider design community (Magic UI,
-Motion Primitives, React Bits, Fancy Components, Cuberto, OFF+BRAND, Codrops), plus
+low-end phones. There are **70 style components** in 69 playground sections: 16 from each of
+two designers studied on Instagram (@w.wearebrand and @design.techie), 25 from the wider design
+community (Magic UI, Motion Primitives, React Bits, Fancy Components, Cuberto, OFF+BRAND, Codrops),
+13 from four builder accounts (@ose.builds, @hamzahbuilds, @thecreativedudes, @thechriscordero), plus
 **2 foundations** that fix the weaknesses their
 commenters pointed out: no scroll-jacking, device-aware fallbacks, and a call to action that
 is always one tap away.
@@ -113,12 +114,29 @@ to run but are motion that some users find uncomfortable.
 
 ✚ = batch 4 (backlog picks).
 
+### Builders (batch 5): product storytelling, service booking, AI-app details
+
+| # | Component | What it is | Seen at | Low-tier version |
+|---|---|---|---|---|
+| 58 | `OrbitHero` | Headline in the middle, work photos floating around it | @ose.builds | Still photos |
+| 59 | `SplitHero` | Headline breaks open around the product; parts on scroll | @ose.builds | Static split |
+| 60 | `HotspotPicker` | Tap an area of a picture (face, car, room) to see its services and prices | @ose.builds (med spa) | Same (no motion needed) |
+| 61 | `DotMatrixNumber` + `TickMeter` | LED dot-matrix numbers; tick-mark meter | @ose.builds (Kept) | No light-up |
+| 62 | `DotWave` | Dot-matrix voice wave, optional opt-in mic | @ose.builds (Kept) | Still frame, no mic |
+| 63 | `FlutedGlass` | Reeded-glass backdrop over glowing colour | @ose.builds (Kept) | Ribs without blur |
+| 64 | `ExplodedView` | Product builds itself, then explodes layer by layer on scroll (CSS 3D) | @ose.builds (BILLET, KALIBR) | Exploded diagram, still |
+| 65 | `SkyScroll` | Sky glides from night to morning, one feature line per step | @ose.builds (QuizWhiz) | One section per step |
+| 66 | `CodeInput` | One-time code boxes (one real input), 3-tries lockout, WebOTP | @thecreativedudes (QR table ordering) | Same |
+| 67 | `MessageFlood` | Unanswered messages pile up, a sweep clears them, resolution appears | @hamzahbuilds | Final state |
+| 68 | `InstantQuote` | Vehicle × package × add-ons → live price → WhatsApp booking | @hamzahbuilds (detailing) | Same |
+| 69 | `AgentStatus` | AI status orb per state: thinking, searching, listening, working, done, error | @thechriscordero (orb packs) | Still orb |
+
 ### Foundations
 
 | # | Component | What it is |
 |---|---|---|
-| 58 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
-| 59 | `useDeviceTier` | Decides low / mid / high for everything above |
+| 70 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
+| 71 | `useDeviceTier` | Decides low / mid / high for everything above |
 
 ## Foundations
 
@@ -351,6 +369,44 @@ const { play } = useUiSound()
 Notes:
 - Sounds are **off until the visitor turns them on**, and the choice is saved per device. Never auto-play.
 - `GravityTags` only blocks touch-scrolling on the tags themselves, so phones can still scroll past the box.
+
+## Batch 5: quick usage
+
+```tsx
+<HotspotPicker image={{ src: '/car.jpg', alt: 'Red saloon' }} spots={[{ id: 'paint', label: 'Paint', x: 70, y: 46, items: [{ name: 'Ceramic coating', price: 'KES 45,000' }] }]}
+  bookHref={(spot, item) => whatsappHref(phone, `Hi, I'd like ${item.name}`)} />
+<InstantQuote title="Get your price" groups={groups} bookHref={(summary) => whatsappHref(phone, summary)} />  // quote maths in quote.ts
+<CodeInput label="Table code" length={4} onVerify={(code) => api.checkTable(code)} maxAttempts={3} />
+<DotMatrixNumber value="KES 1,240" />   <TickMeter value={8200} max={12000} label="Budget used" />
+<ExplodedView label="Keyboard layers" layers={[{ id: 'case', label: 'Case', content: <img src="/case.png" alt="" /> }, …]} />
+<SkyScroll steps={[{ time: '2:47 AM', title: 'Exam at 9.', sky: ['#05060f', '#14183a'] }, …]} />
+<AgentStatus state={busy ? 'thinking' : 'done'} />
+```
+
+Notes:
+- `CodeInput` is **one** `<input autocomplete="one-time-code" inputmode="numeric">` drawn as boxes. Never split
+  a code over several inputs: it breaks SMS autofill and paste. Always verify codes **on the server** too.
+- `DotWave` only asks for the microphone when the visitor taps its button, and processes audio on the device.
+- `MessageFlood` is a story device. Don't present the messages as real customer data unless they are.
+
+## Batch 5: quick usage
+
+```tsx
+<HotspotPicker image={{ src: '/car.jpg', alt: 'Red saloon' }} spots={[{ id: 'paint', label: 'Paint', x: 70, y: 46, items: [{ name: 'Ceramic coating', price: 'KES 45,000' }] }]}
+  bookHref={(spot, item) => whatsappHref(phone, `Hi, I'd like ${item.name}`)} />
+<InstantQuote title="Get your price" groups={groups} bookHref={(summary) => whatsappHref(phone, summary)} />  // quote maths in quote.ts
+<CodeInput label="Table code" length={4} onVerify={(code) => api.checkTable(code)} maxAttempts={3} />
+<DotMatrixNumber value="KES 1,240" />   <TickMeter value={8200} max={12000} label="Budget used" />
+<ExplodedView label="Keyboard layers" layers={[{ id: 'case', label: 'Case', content: <img src="/case.png" alt="" /> }, …]} />
+<SkyScroll steps={[{ time: '2:47 AM', title: 'Exam at 9.', sky: ['#05060f', '#14183a'] }, …]} />
+<AgentStatus state={busy ? 'thinking' : 'done'} />
+```
+
+Notes:
+- `CodeInput` is **one** `<input autocomplete="one-time-code" inputmode="numeric">` drawn as boxes. Never split
+  a code over several inputs: it breaks SMS autofill and paste. Always verify codes **on the server** too.
+- `DotWave` only asks for the microphone when the visitor taps its button, and processes audio on the device.
+- `MessageFlood` is a story device. Don't present the messages as real customer data unless they are.
 
 ### Shared hooks
 - `useScrollProgress(ref, cb, { mode })`: 0..1 progress through a section using native scroll.

@@ -76,6 +76,24 @@ export const GROUPS = [
     ],
   },
   {
+    title: 'From @ose.builds, @hamzahbuilds, @thecreativedudes & @thechriscordero',
+    blurb: 'Premium product storytelling, service-business booking and AI-app details.',
+    items: [
+      ['orbit-hero', 'OrbitHero'],
+      ['split-hero', 'SplitHero'],
+      ['hotspot-picker', 'HotspotPicker'],
+      ['dot-matrix', 'DotMatrixNumber'],
+      ['dot-wave', 'DotWave'],
+      ['fluted-glass', 'FlutedGlass'],
+      ['exploded-view', 'ExplodedView'],
+      ['sky-scroll', 'SkyScroll'],
+      ['code-input', 'CodeInput'],
+      ['message-flood', 'MessageFlood'],
+      ['instant-quote', 'InstantQuote'],
+      ['agent-status', 'AgentStatus'],
+    ],
+  },
+  {
     title: 'Foundations',
     blurb: 'The conversion and performance fixes every page uses.',
     items: [

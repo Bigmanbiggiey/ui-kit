@@ -41,6 +41,23 @@ Browser-API guidance: Google Chrome's *modern-web-guidance* guides `same-documen
 (ExpandGallery), `interactive-content-reveal` (CursorReveal, GlowCard), `motion`, `drag`
 (GravityTags) and `menu` (GooeyActions is a disclosure of links, not a `role="menu"`).
 
+## Batch 5: builder accounts on Instagram (studied 2026-10-28)
+
+| Source | What we learned from | Components |
+|---|---|---|
+| [@ose.builds](https://www.instagram.com/ose.builds/) (Ose, web + app designer) | "5 hero styles" post; med-spa site whose face is the booking menu; Kept, Tend and Sillage app concepts; BILLET keyboard and KALIBR watch sites; QuizWhiz night-to-morning landing page | OrbitHero, SplitHero, HotspotPicker, DotMatrixNumber, TickMeter, DotWave, FlutedGlass, ExplodedView, SkyScroll |
+| [@thecreativedudes](https://www.instagram.com/thecreativedudes/) (agency, Lucknow) | QR table ordering: request → waiter accepts → one-time table code, 3 wrong tries blocks | CodeInput |
+| [@hamzahbuilds](https://www.instagram.com/hamzahbuilds/) (sites for detailers, roofers, repair shops) | "Every lead you don't answer" reel; detailing hero with a docked booking/price widget; AI-search (GEO) pages | MessageFlood, InstantQuote |
+| [@thechriscordero](https://www.instagram.com/thechriscordero/) (AI educator) | Mostly AI-video tooling, not UI. One useful idea: a pack of state orbs (thinking, loading, idle, error) | AgentStatus |
+
+Ideas seen but not built yet: Sillage's scent "notes pyramid" (top/heart/base breakdown), Tend's
+magazine-cover plant scan screen, a 3D mascot/koi following the cursor and a hand-tracked orb (both WebGL
+or camera-based), and @hamzahbuilds' advice that AI crawlers don't run JavaScript, so key copy must be
+in the server HTML (worth a pre-rendering note when we ship sites built with this kit).
+
+Browser-API guidance: *modern-web-guidance* `sms-otp-form` (CodeInput: single input, `type="text"` +
+`inputmode="numeric"`, hint above the field, WebOTP aborted on submit/unmount, `requestSubmit()`).
+
 ## Researched but not built yet (next batches)
 
 | Idea | Seen at | Why it's interesting / notes |

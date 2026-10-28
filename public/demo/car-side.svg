@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1b1f"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4d3d"/>
+      <stop offset=".45" stop-color="#d4161a"/>
+      <stop offset="1" stop-color="#6e0709"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fb4c8"/>
+      <stop offset="1" stop-color="#1d2733"/>
+    </linearGradient>
+    <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity=".06" stroke-width="2">
+    <path d="M0 120h1000M0 200h1000M0 280h1000"/>
+  </g>
+  <ellipse cx="500" cy="440" rx="440" ry="40" fill="url(#floor)"/>
+  <!-- body -->
+  <path d="M90 380 C 95 330 130 305 200 296 L 330 286 C 380 230 450 196 560 192 C 650 190 720 214 790 270 L 880 290 C 925 300 945 330 940 380 L 930 400 L 110 400 Z" fill="url(#paint)"/>
+  <!-- shoulder highlight -->
+  <path d="M200 300 L 860 292" stroke="#ffffff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  <!-- windows -->
+  <path d="M360 284 C 400 238 460 214 545 211 L 548 284 Z" fill="url(#glass)"/>
+  <path d="M570 211 C 640 212 700 234 755 280 L 572 284 Z" fill="url(#glass)"/>
+  <!-- door lines and handle -->
+  <path d="M556 210 L 560 395 M 380 290 L 382 392" stroke="#4a0507" stroke-width="3"/>
+  <rect x="470" y="310" width="44" height="8" rx="4" fill="#2a0204"/>
+  <!-- lights -->
+  <path d="M900 318 C 925 320 938 334 940 350 L 905 346 Z" fill="#fff4d6"/>
+  <path d="M96 340 L 128 332 L 130 356 L 94 360 Z" fill="#ff2a2a"/>
+  <!-- wheels -->
+  <g>
+    <circle cx="250" cy="400" r="72" fill="#0b0b0c"/>
+    <circle cx="250" cy="400" r="48" fill="#2b2d31" stroke="#9aa0a6" stroke-width="5"/>
+    <circle cx="250" cy="400" r="10" fill="#9aa0a6"/>
+    <circle cx="770" cy="400" r="72" fill="#0b0b0c"/>
+    <circle cx="770" cy="400" r="48" fill="#2b2d31" stroke="#9aa0a6" stroke-width="5"/>
+    <circle cx="770" cy="400" r="10" fill="#9aa0a6"/>
+  </g>
+  <!-- water beads on the bonnet -->
+  <g fill="#ffffff" fill-opacity=".8">
+    <circle cx="820" cy="282" r="4"/><circle cx="842" cy="290" r="3"/><circle cx="800" cy="276" r="2.5"/>
+  </g>
+  <text x="60" y="80" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff" fill-opacity=".5" letter-spacing="6">GLOSSWORKS · NAIROBI</text>
+</svg>

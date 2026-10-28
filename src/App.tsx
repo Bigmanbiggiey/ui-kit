@@ -3,6 +3,7 @@ import { CoconutChunk, CoconutHalf, Droplet, Leaf, MilkBottle } from './demo/Par
 import { Batch2DesignTechie } from './demo/Batch2DesignTechie'
 import { Batch3Community } from './demo/Batch3Community'
 import { Batch4Backlog } from './demo/Batch4Backlog'
+import { Batch5Builders } from './demo/Batch5Builders'
 import { Batch2Wearebrand } from './demo/Batch2Wearebrand'
 import { DemoCard, GroupBanner, SectionHeader } from './demo/layout'
 import { BATCH_2_START, GROUPS, numberOf } from './demo/sections'
@@ -61,10 +62,10 @@ export default function App() {
           <span className="text-emerald-400">Fast on every device.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-white/70">
-          Sixteen components from each Instagram designer, twenty-five from the wider design community, plus two
-          foundations. Use the tier links in the last section to see how everything degrades on low-end phones.
+          Sixteen components from each of the first two Instagram designers, twenty-five from the wider design
+          community, twelve from four builder accounts, plus two foundations. Use the tier links in the last section to see how everything degrades on low-end phones.
         </p>
-        <nav className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <nav className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
           {GROUPS.map((g, gi) => (
             <div key={g.title}>
               <p className="mb-2 text-sm text-white/50">{g.title}</p>
@@ -347,8 +348,12 @@ export default function App() {
       <BatchDivider label="New in batch 4: backlog picks" />
       <Batch4Backlog />
 
-      {/* ───────────────────────── Foundations ───────────────────────── */}
+      {/* ───────────────────────── Part 4: builders (batch 5) ───────────────────────── */}
       <GroupBanner index={3} />
+      <Batch5Builders />
+
+      {/* ───────────────────────── Foundations ───────────────────────── */}
+      <GroupBanner index={4} />
 
       <section id="sticky-cta">
         <SectionHeader id="sticky-cta" name="<StickyCTA>">
