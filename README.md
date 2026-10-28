@@ -1,0 +1,345 @@
+# Components Kit
+
+Reusable React components for building one "signature moment" per site that stays fast on
+low-end phones. There are **52 style components**: 16 from each of two designers studied on
+Instagram (@w.wearebrand and @design.techie), 20 from the wider design community (Magic UI,
+Motion Primitives, React Bits, Fancy Components, Cuberto, OFF+BRAND, Codrops), plus
+**2 foundations** that fix the weaknesses their
+commenters pointed out: no scroll-jacking, device-aware fallbacks, and a call to action that
+is always one tap away.
+
+Stack: React 19 · TypeScript · Tailwind 4 · Vite. Only `Product3DHero` and `RouteGlobe` need
+extra packages (three, @react-three/fiber, @react-three/drei), and both lazy-load them.
+
+```bash
+npm install
+npm run dev          # playground: one numbered section per component
+npm test             # unit tests
+npm run build        # typecheck + production build
+npm run demo:assets  # regenerate the placeholder SVGs in public/demo
+```
+
+Append `?tier=low`, `?tier=mid` or `?tier=high` to any URL to preview how components degrade.
+
+## Using the kit in a project
+
+Copy `src/kit/` into the project (e.g. `src/components/kit/`) and import from its index:
+
+```tsx
+import { PlotMap, StickyCTA, whatsappHref } from '@/components/kit'
+```
+
+Tailwind 4 must scan the folder; with the Vite plugin, files under `src/` are picked up
+automatically. Install the three.js packages only if you use `Product3DHero` or `RouteGlobe`.
+
+## At a glance
+
+Numbers match the playground. Batch 2 components are marked ★.
+
+### @w.wearebrand: immersive, scroll-driven pieces
+
+| # | Component | What it is | Low-tier version |
+|---|---|---|---|
+| 01 | `ScrollSequence` | Image sequence scrubbed by scroll ("exploding burger") | Single still |
+| 02 | `Product3DHero` | One interactive 3D product (can, truck, crane) | Poster image |
+| 03 | `RouteGlobe` | Dotted globe with routes ("Every leg of the journey") | Flat SVG `RouteMap` |
+| 04 | `ConstellationField` | Drifting points that reach toward the pointer | One still frame |
+| 05 | `ProductRail` | Products hanging on a shop rail | Same, without motion |
+| 06 | `KineticHeadline` | Huge type that rises in and drifts on scroll | Plain text |
+| 07 ★ | `VirtualAisle` | Walk down a shop aisle by scrolling (CSS 3D) | Product grid |
+| 08 ★ | `CinematicVideoHero` | Full-bleed looping clip (caramel pour, kitchen) with pause button | Poster image |
+| 09 ★ | `BuildingExplorer` | Isometric building; pick a floor to see units and price | Same, without slide |
+| 10 ★ | `SeatPicker` | Cinema/event seat map with live total and checkout | Flat map |
+| 11 ★ | `BlueprintReveal` | Glowing floor plan that draws itself on scroll | Finished plan* |
+| 12 ★ | `SignatureDraw` | Hand-lettered logo that writes itself | Drawn instantly* |
+| 13 ★ | `SpecCallouts` | Product with leader lines to its features | Numbered list on phones |
+| 14 ★ | `TestimonialTunnel` | Client quotes flying past in 3D as you scroll | Grid of quotes* |
+| 15 ★ | `Coverflow` | Angled card carousel (boarding passes) | Same |
+| 16 ★ | `PlayableHero` | Mini golf putt that unlocks a reward | Skip button always there |
+
+### @design.techie: storytelling and “try before you buy” for local businesses
+
+| # | Component | What it is | Low-tier version |
+|---|---|---|---|
+| 17 | `ProcessTimeline` | Numbered "seed to bottle" story | Static list |
+| 18 | `BeforeAfter` | Drag-to-compare redesign slider | Same |
+| 19 | `DeviceMockup` | Laptop/phone frames with auto-scrolling screenshots | No auto-scroll |
+| 20 | `PlotMap` | Real-estate plots by availability, with an enquiry button | Flat (no tilt) |
+| 21 | `ProductConfigurator` | "Try before you buy" finish/colour switcher | Same, no fade |
+| 22 | `ParallaxStage` | Product with floating ingredients at different depths | Still layout |
+| 23 ★ | `SteamRise` | Steam curling up from a hot drink | Faint still wisps* |
+| 24 ★ | `RoomTour` | Room-by-room house tour with a floor-plan minimap | Same |
+| 25 ★ | `BurstStage` | Popcorn/confetti bursting out of a product | A few still pieces* |
+| 26 ★ | `HelixField` | Glowing rotating DNA helix of particles | One still frame |
+| 27 ★ | `ScrollTextReveal` | Statement that lights up word by word, with inline pictures | Fully lit* |
+| 28 ★ | `FullBleedSlider` | Edge-to-edge photo slider with slow zoom and serif captions | No auto-play* |
+| 29 ★ | `RotatingBadge` | Circular "100% natural" sticker with turning text | Still* |
+| 30 ★ | `ProductFan` | Product range fanned out like a hand of cards | Same |
+| 31 ★ | `ArcGallery` | Portfolio cards on a curved arc you spin | Sideways-scrolling row |
+| 32 ★ | `ProjectWall` | Tilted wall of projects drifting in opposite directions | Still wall* |
+
+\* These switch on `prefers-reduced-motion` rather than the device tier, because they are cheap
+to run but are motion that some users find uncomfortable.
+
+### Wider design community (batch 3, ◆) — see [CREDITS.md](CREDITS.md)
+
+| # | Component | What it is | Inspired by | Reduced-motion version |
+|---|---|---|---|---|
+| 33 | `LogoMarquee` | Endless client-logo strip with pause button | Magic UI, Motion Primitives | Wrapped row |
+| 34 | `BentoGrid` | Mixed-size feature tiles with spotlight | Magic UI | Same |
+| 35 | `GlowCard` | Pointer spotlight + light running round the border | Magic UI, Motion Primitives | No beam |
+| 36 | `AnimatedBeam` | "How it connects" diagram with travelling pulses | Magic UI | Still wires |
+| 37 | `OrbitingIcons` | Integration logos orbiting the product | Magic UI | Still rings |
+| 38 | `NumberTicker` | Stats count up on view | Magic UI, Motion Primitives | Final number |
+| 39 | `TextScramble` | Text decodes from random characters | Magic UI, Motion Primitives, Fancy | Plain text |
+| 40 | `WordRotate` | One headline word cycles | Magic UI, Motion Primitives | First word |
+| 41 | `ScrollVelocityText` | Giant rows drift faster with scroll speed | Magic UI | Still rows |
+| 42 | `MagneticButton` | CTA leans toward the pointer | Motion Primitives, Cuberto | Still |
+| 43 | `CustomCursor` | Follower dot that grows into "View"/"Play" | Cuberto | Off |
+| 44 | `CursorReveal` | Pointer blob uncovers a second image | OFF+BRAND (Lando Norris, SOTY 2025) | Base image only |
+| 45 | `ImageTrail` | Photos spill along the pointer path | Fancy Components | Off (also on touch/low tier) |
+| 46 | `TiltCard` | 3D tilt with holographic glare | React Bits, Motion Primitives | Flat |
+| 47 | `Dock` | macOS-style magnifying dock nav | Magic UI, Motion Primitives | Plain nav |
+| 48 | `LiveActivityFeed` | New orders/bookings slide in on top | Magic UI | Static list |
+| 49 | `StackingCards` | Cards pile up on scroll (sticky) | Fancy Components, Codrops | No shrink |
+| 50 | `HorizontalGallery` | Vertical scroll moves a pinned row sideways | Codrops | Swipeable row |
+| 51 | `ExpandGallery` | Thumbnail morphs to full screen (View Transitions) | Codrops, Motion Primitives | Instant swap |
+| 52 | `StickyFooterReveal` | Page lifts away to uncover the footer | Fancy Components | Same (no motion) |
+
+### Foundations
+
+| # | Component | What it is |
+|---|---|---|
+| 53 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
+| 54 | `useDeviceTier` | Decides low / mid / high for everything above |
+
+## Foundations
+
+### `useDeviceTier()`
+Returns `'low' | 'mid' | 'high'` from WebGL support, GPU name, RAM, CPU threads, connection
+type, data saver and reduced-motion settings.
+
+| Tier | Typical device | What components do |
+|---|---|---|
+| high | Dedicated GPU, 8+ GB | Full 3D at up to 2x pixel density |
+| mid | Intel UHD laptop, 4 GB phone, 3G | 3D at 1x, no antialiasing, fewer particles |
+| low | 2 GB phone, 2G, data saver, reduced motion, no WebGL | Still images only; three.js never downloads |
+
+Also exports `usePrefersReducedMotion()`, `getTierSignals()` (for debugging) and the pure
+`classifyTier()`.
+
+### `<StickyCTA>`
+Appears after `showAfter` pixels of scrolling. It is a full-width bar on phones and a floating
+pill on desktop, and it hides while `hideWhileVisible` (your contact section) is on screen.
+
+```tsx
+<StickyCTA
+  hideWhileVisible={contactRef}
+  actions={[
+    { label: 'Order on WhatsApp', href: whatsappHref('0712 345 678', 'Hi, I want to order') },
+    { label: 'Pay with M-Pesa', variant: 'secondary', onClick: startStkPush },
+  ]}
+/>
+```
+
+`whatsappHref()` and `normalizeKenyanPhone()` turn `07…`, `01…` and `+254…` numbers into the
+`2547…` format that WhatsApp and Daraja expect.
+
+## Part 1: from @w.wearebrand
+
+### 01 `<ScrollSequence>`
+```tsx
+<ScrollSequence
+  frameCount={90}
+  frameUrl={(i) => `/burger/${String(i + 1).padStart(3, '0')}.webp`}
+  alt="Burger layers separating"
+>
+  <h2 style={{ opacity: 'calc(1 - var(--progress) * 3)' }}>Built layer by layer</h2>
+</ScrollSequence>
+```
+- Render 60–120 frames from Blender at about 1600px wide as WebP at quality 70–80, under 3 MB total.
+- Overlays animate from the `--progress` CSS variable (0..1), with no React re-renders.
+
+### 02 `<Product3DHero>`
+```tsx
+<Product3DHero
+  modelUrl="/models/can.glb"
+  fallback={<img src="/can-poster.webp" alt="" className="h-full w-full object-cover" />}
+  stageClassName="absolute inset-y-0 right-0 w-1/2"
+>
+  {/* headline + CTA */}
+</Product3DHero>
+```
+Without `modelUrl` it shows a placeholder can. Export `.glb` files with Draco compression;
+`dracoDecoderPath` lets you self-host the decoder.
+
+### 03 `<RouteGlobe>`
+```tsx
+<RouteGlobe
+  cities={[{ name: 'Nairobi', lat: -1.29, lng: 36.82 }, { name: 'Dubai', lat: 25.2, lng: 55.27 }]}
+  routes={[{ from: 'Nairobi', to: 'Dubai' }]}
+  focus="Nairobi"
+  label="Routes from Nairobi to Dubai"
+/>
+```
+Use it for logistics, cargo, travel and export brands. `<RouteMap>` (the flat SVG fallback) can
+also be used on its own.
+
+### 04 `<ConstellationField>`
+```tsx
+<ConstellationField color="#bae6fd" className="min-h-[70svh] bg-blue-700">
+  {/* collage art / headline */}
+</ConstellationField>
+```
+A 2D canvas: up to 160 points on high tier and 90 on mid. It only animates while on screen.
+
+### 05 `<ProductRail>`
+```tsx
+<ProductRail label="New season" items={[{ id: 'tee', name: 'Linen tee', price: 'KES 1,800', image: '/tee.png' }]} onSelect={openProduct} />
+```
+Use cut-out product images (transparent PNG/WebP). Items are real buttons, so it is keyboard
+accessible.
+
+### 06 `<KineticHeadline>`
+```tsx
+<KineticHeadline lines={['Every leg', 'of the journey']} highlight={['journey']} className="text-[9vw]" />
+```
+`drift={0}` turns off the sideways scroll movement.
+
+## Part 2: from @design.techie
+
+### 17 `<ProcessTimeline>`
+```tsx
+<ProcessTimeline steps={[{ title: 'Order placed', description: 'Pay with M-Pesa' }, { title: 'Delivered' }]} />
+```
+
+### 18 `<BeforeAfter>`
+```tsx
+<BeforeAfter before={{ src: '/old.webp', alt: 'Old site' }} after={{ src: '/new.webp', alt: 'New site' }} />
+```
+Built on a native range input, so mouse, touch, keyboard and screen readers all work.
+
+### 19 `<DeviceMockup>`
+```tsx
+<DeviceMockup device="laptop" src="/case/full-page.webp" alt="Client site" autoScroll />
+<DeviceMockup device="phone" src="/case/mobile.webp" alt="Mobile version" autoScroll />
+```
+Use full-page screenshots, e.g. from Chrome DevTools → "Capture full size screenshot". You can
+pass `children` instead of `src` to show a live component.
+
+### 20 `<PlotMap>`
+```tsx
+<PlotMap
+  plots={plots} // { id, label, points: 'x,y x,y …', status: 'available' | 'reserved' | 'sold', size, price }
+  enquireHref={(p) => whatsappHref(agentPhone, `Is plot ${p.label} available?`)}
+  backdrop={<>{/* roads, trees, gate as SVG */}</>}
+/>
+```
+Trace plot polygons over the surveyor's map in Figma and copy the points, or use
+`gridPlots(rows, cols, …)` for simple layouts. It is SVG with a CSS tilt, so it is light enough
+for any phone.
+
+### 21 `<ProductConfigurator>`
+```tsx
+<ProductConfigurator
+  title="Wall finish"
+  variants={[{ id: 'marble', label: 'Statuario marble', image: '/room-marble.webp', alt: '…', swatch: '#eee', price: 'KES 14,500 / m²' }]}
+/>
+```
+Render every option from the same camera angle in Blender. It works for wall finishes, lamp
+lighting on/off, fabrics and car colours.
+
+### 22 `<ParallaxStage>`
+```tsx
+<ParallaxStage layers={[{ content: <img src="/coconut.png" alt="" />, x: 20, y: 70, depth: 0.6, size: '10rem' }]}>
+  <img src="/bottle.png" alt="Coconut milk" />
+</ParallaxStage>
+```
+`depth` sets how far a layer moves (negative values move the opposite way, so the layer reads
+as behind the product). A little `blur` on near layers adds depth cheaply.
+
+## Batch 2: quick usage
+
+```tsx
+// @w.wearebrand
+<VirtualAisle label="Pantry aisle" items={[{ id: 'unga', name: 'Unga', price: 'KES 210', image: '/unga.png' }]} />
+<CinematicVideoHero poster="/pour.jpg" sources={[{ src: '/pour.webm', type: 'video/webm' }, { src: '/pour.mp4', type: 'video/mp4' }]}>…</CinematicVideoHero>
+<BuildingExplorer floors={[{ id: '1', label: 'Level 1', available: 3, total: 8, price: 'From KES 6M' }]} enquireHref={(f) => whatsappHref(phone, `About ${f.label}`)} />
+<SeatPicker rows={[{ label: 'A', seats: 14, tier: 'standard' }]} prices={{ standard: 650, vip: 1200 }} taken={['A3']} onCheckout={startStkPush} />
+<BlueprintReveal paths={['M40 40 H760 V460 H40 Z' /* , … */]} viewBox="0 0 800 500" label="3-bedroom floor plan" />
+<SignatureDraw paths={logoStrokes} viewBox="0 0 400 160" label="Jambo Burgers" />
+<SpecCallouts image="/can.png" alt="Soda can" callouts={[{ x: 40, y: 30, side: 'left', title: 'Zero sugar' }]} />
+<TestimonialTunnel testimonials={[{ quote: '…', name: 'Wanjiku M.', role: 'Founder' }]}><h2>What clients say</h2></TestimonialTunnel>
+<Coverflow label="Tickets" items={tickets} itemLabel={(t) => t.name} renderItem={(t) => <Ticket {...t} />} />
+<PlayableHero reward={<Code>KAREN10</Code>} onWin={trackWin}><h2>Sink it to win</h2></PlayableHero>
+
+// @design.techie
+<SteamRise><img src="/cup.png" alt="Filter coffee" /></SteamRise>
+<RoomTour rooms={[{ id: 'living', label: 'Living room', image: '/living.jpg', alt: '…', at: { x: 70, y: 60 } }]} plan={<path d="…" />} planViewBox="0 0 260 220" />
+<BurstStage pieces={[<img src="/kernel.png" alt="" />]}><img src="/bucket.png" alt="Popcorn bucket" /></BurstStage>
+<HelixField colors={['#22d3ee', '#a855f7']}>…headline…</HelixField>
+<ScrollTextReveal content={['Every fragrance captures a little', { node: <img src="/leaf.jpg" alt="" />, alt: 'leaf' }, 'piece of nature']} />
+<FullBleedSlider label="Projects" slides={[{ id: '1', image: '/room.jpg', alt: '…', title: 'Where every room feels like home.' }]} />
+<RotatingBadge text="100% natural • no additives • " background="#0369a1" color="#fff">100%</RotatingBadge>
+<ProductFan label="Range" items={[{ id: 'moringa', name: 'Moringa', image: '/moringa.png', price: 'KES 650' }]} />
+<ArcGallery label="Selected work" items={[{ id: '1', title: 'Mama Joy’s', image: '/thumb.jpg', href: '/work/mama-joys' }]} />
+<ProjectWall label="Showcase" items={projects}><a href="/contact">Start a project</a></ProjectWall>
+```
+
+Notes:
+- `SeatPicker` exports `toggleSeat` and `seatTotal`, so the same rules can be checked on the
+  server before you charge.
+- `PlayableHero` always shows a **Skip game** button, so no visitor is blocked from the reward.
+- `CinematicVideoHero` never downloads video on low-tier or data-saver devices. Keep clips short
+  (5–15 s), muted, and under 3 MB.
+- `VirtualAisle`, `TestimonialTunnel`, `ArcGallery` and `ProjectWall` use CSS 3D, not WebGL, so
+  they add no JavaScript libraries.
+
+## Batch 3: quick usage
+
+```tsx
+<LogoMarquee label="Clients" items={logos.map((l) => <img src={l.src} alt={l.name} className="h-8" />)} />
+<BentoGrid items={[{ id: 'pay', title: 'M-Pesa checkout', span: 'big', visual: <Chart /> }]} />
+<GlowCard beam color="#a78bfa">…pricing tier…</GlowCard>
+<AnimatedBeam inputs={[web, whatsapp]} hub={store} outputs={[mpesa, sms]} />
+<OrbitingIcons label="Works with M-Pesa, WhatsApp…" center={<Logo />} orbits={[{ radius: 90, icons }]} />
+<NumberTicker value={1200} suffix="+" />
+<TextScramble as="h2" text="SYSTEMS ONLINE" />
+<h1>Websites for <WordRotate words={['salons', 'clinics', 'schools']} /></h1>
+<ScrollVelocityText rows={['Design that sells', 'Built in Nairobi']} className="text-8xl font-black" />
+<MagneticButton href="/contact">Start a project</MagneticButton>
+<CustomCursor><img data-cursor="View" … /></CustomCursor>
+<CursorReveal base={{ src: '/day.jpg', alt: '…' }} reveal={{ src: '/night.jpg', alt: '…' }} />
+<ImageTrail images={photos}><h1>Our work</h1></ImageTrail>
+<TiltCard><MembershipCard /></TiltCard>
+<Dock label="Quick links" items={[{ id: 'pay', label: 'Pay', icon: <PayIcon />, href: '/pay' }]} />
+<LiveActivityFeed label="Recent bookings" items={realBookings} />
+<StackingCards cards={services.map((s) => ({ id: s.id, color: s.color, content: <Service {...s} /> }))} />
+<HorizontalGallery label="Case studies" panels={cases.map((c) => ({ id: c.id, content: <Case {...c} /> }))} />
+<ExpandGallery label="Projects" items={[{ id: '1', src: '/p1.jpg', alt: '…', title: 'Kitchen' }]} />
+<StickyFooterReveal footer={<BigFooter />}>…page…</StickyFooterReveal>
+```
+
+Notes:
+- `LiveActivityFeed` must only show **real** recent activity. Fake social proof can break consumer-protection law.
+- `CustomCursor` never hides the system cursor, and `MagneticButton`/`TiltCard`/`ImageTrail` ignore touch, so scrolling on phones is never hijacked.
+- `ExpandGallery` uses the View Transitions API (Baseline since Oct 2025) and moves focus to the detail
+  heading and back to the thumbnail, as the transition doesn't manage focus itself.
+
+### Shared hooks
+- `useScrollProgress(ref, cb, { mode })`: 0..1 progress through a section using native scroll.
+  Modes: `sticky` (pinned stages), `pass` (normal content, from mid-screen), `reveal` (starts as
+  the element enters, finishes while it is still in view).
+- `useInView(ref, rootMargin)`: whether an element is on screen.
+
+## Rules every new component must follow
+1. **Never take over scrolling.** No scroll-snapping or wheel interception.
+2. **Have a low-tier version.** Check it with `?tier=low`.
+3. **Keep the CTA reachable** during long visual sections.
+4. **Respect `prefers-reduced-motion`.**
+5. **Load heavy code lazily**, only on devices that will use it.
+6. **Stay accessible:** label canvases and SVG maps, use keyboard-operable controls, and give images alt text.
+
+## Testing on real devices
+This laptop (Intel UHD 620) detects as **mid**, which is a realistic target. Also open the
+dev server on a mid-range Android phone: run `npm run dev -- --host` and visit the LAN URL.

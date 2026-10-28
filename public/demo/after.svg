@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Segoe UI, Arial, sans-serif">
+<defs><radialGradient id="g" cx="72%" cy="50%" r="55%"><stop offset="0" stop-color="#3b2416"/><stop offset="1" stop-color="#0e0a08"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/>
+<text x="80" y="90" font-size="26" fill="#f5e6d3" font-weight="700" letter-spacing="4">MAMA JOY'S</text>
+<text x="1040" y="90" font-size="22" fill="#f5e6d3" opacity=".7">Menu</text><text x="1160" y="90" font-size="22" fill="#f5e6d3" opacity=".7">Story</text><text x="1280" y="90" font-size="22" fill="#f5e6d3" opacity=".7">Visit</text>
+<rect x="1400" y="58" width="140" height="46" rx="23" fill="#e8a33d"/><text x="1470" y="89" font-size="20" fill="#1a110b" text-anchor="middle" font-weight="700">Order</text>
+<text x="80" y="370" font-size="110" fill="#fff4e6" font-weight="800">Home-cooked.</text>
+<text x="80" y="490" font-size="110" fill="#e8a33d" font-weight="800">Delivered hot.</text>
+<text x="84" y="570" font-size="28" fill="#f5e6d3" opacity=".75">Pilau, chapati and stews from our Nairobi kitchen in 30 minutes.</text>
+<rect x="80" y="630" width="270" height="68" rx="34" fill="#25a55f"/><text x="215" y="674" font-size="24" fill="#fff" text-anchor="middle" font-weight="700">Order on WhatsApp</text>
+<rect x="370" y="630" width="230" height="68" rx="34" fill="none" stroke="#f5e6d3" stroke-opacity=".4"/><text x="485" y="674" font-size="24" fill="#f5e6d3" text-anchor="middle">See the menu</text>
+<circle cx="1180" cy="520" r="260" fill="#e8a33d" opacity=".12"/>
+<circle cx="1180" cy="520" r="200" fill="#f5e6d3"/><circle cx="1180" cy="520" r="170" fill="#c9772f"/>
+<circle cx="1080" cy="430" r="8" fill="#5aa83a"/><circle cx="1141" cy="473" r="11" fill="#8a4a1c"/><circle cx="1202" cy="516" r="14" fill="#8a4a1c"/><circle cx="1263" cy="559" r="17" fill="#5aa83a"/><circle cx="1124" cy="602" r="8" fill="#8a4a1c"/><circle cx="1185" cy="465" r="11" fill="#8a4a1c"/><circle cx="1246" cy="508" r="14" fill="#5aa83a"/><circle cx="1107" cy="551" r="17" fill="#8a4a1c"/><circle cx="1168" cy="594" r="8" fill="#8a4a1c"/><circle cx="1229" cy="457" r="11" fill="#5aa83a"/><circle cx="1090" cy="500" r="14" fill="#8a4a1c"/><circle cx="1151" cy="543" r="17" fill="#8a4a1c"/><circle cx="1212" cy="586" r="8" fill="#5aa83a"/><circle cx="1273" cy="449" r="11" fill="#8a4a1c"/><circle cx="1134" cy="492" r="14" fill="#8a4a1c"/><circle cx="1195" cy="535" r="17" fill="#5aa83a"/><circle cx="1256" cy="578" r="8" fill="#8a4a1c"/><circle cx="1117" cy="441" r="11" fill="#8a4a1c"/>
+</svg>

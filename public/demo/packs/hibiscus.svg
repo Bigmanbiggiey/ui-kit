@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" font-family="Segoe UI, Arial, sans-serif">
+<path d="M20 30 Q110 10 200 30 L210 280 Q110 296 10 280 Z" fill="#b8325a"/>
+<rect x="20" y="24" width="180" height="14" rx="4" fill="#000" opacity=".15"/>
+<rect x="34" y="96" width="152" height="150" rx="14" fill="#fffaf0"/>
+<circle cx="110" cy="148" r="36" fill="#7a1a3a" opacity=".85"/>
+<path d="M88 150 Q110 112 132 150 Q110 182 88 150z" fill="#fffaf0" opacity=".5"/>
+<text x="110" y="214" text-anchor="middle" font-size="22" font-weight="800" fill="#1f2a1f">Hibiscus</text>
+<text x="110" y="234" text-anchor="middle" font-size="11" fill="#555">POWDER · 200g</text>
+<text x="110" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" letter-spacing="3">SHAMBA</text>
+</svg>
