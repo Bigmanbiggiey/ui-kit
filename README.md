@@ -11,28 +11,66 @@ commenters pointed out: no scroll-jacking, device-aware fallbacks, and a call to
 is always one tap away.
 
 Stack: React 19 · TypeScript · Tailwind 4 · Vite. Only `Product3DHero`, `RouteGlobe` and `PlanetHero` need
-extra packages (three, @react-three/fiber, @react-three/drei), and both lazy-load them.
+extra packages (three, @react-three/fiber, @react-three/drei), and all three lazy-load them.
+
+**Contents:** [Quick start](#quick-start) · [Using the kit in a project](#using-the-kit-in-a-project) ·
+[Project layout](#project-layout) · [At a glance](#at-a-glance) · [Foundations](#foundations) ·
+[Usage by component](#part-1-from-wwearebrand) · [AI search and crawlers](#ai-search-and-crawlers-read-before-shipping) ·
+[Contributing](#contributing) · [Testing on real devices](#testing-on-real-devices) · [License](#license)
+
+## Quick start
+
+You need Node 22 or newer and npm.
 
 ```bash
+git clone https://github.com/Bigmanbiggiey/ui-kit.git
+cd ui-kit
 npm install
 npm run dev          # playground: one numbered section per component
-npm test             # unit tests
+```
+
+Other scripts:
+
+```bash
+npm test             # unit tests (Vitest)
+npm run lint         # oxlint
+npm run typecheck    # tsc only
 npm run build        # typecheck + production build
 npm run demo:assets  # regenerate the placeholder SVGs in public/demo
 ```
 
-Append `?tier=low`, `?tier=mid` or `?tier=high` to any URL to preview how components degrade.
+Append `?tier=low`, `?tier=mid` or `?tier=high` to any playground URL to preview how components
+degrade on weaker devices.
 
 ## Using the kit in a project
 
-Copy `src/kit/` into the project (e.g. `src/components/kit/`) and import from its index:
+The kit is not published to npm. Copy `src/kit/` into your project (e.g. `src/components/kit/`)
+and import from its index:
 
 ```tsx
 import { PlotMap, StickyCTA, whatsappHref } from '@/components/kit'
 ```
 
-Tailwind 4 must scan the folder; with the Vite plugin, files under `src/` are picked up
-automatically. Install the three.js packages only if you use `Product3DHero` or `RouteGlobe`.
+- Your project needs React 19, TypeScript and Tailwind 4. Tailwind must scan the folder; with the
+  Vite plugin, files under `src/` are picked up automatically.
+- Install `three`, `@react-three/fiber` and `@react-three/drei` only if you use `Product3DHero`,
+  `RouteGlobe` or `PlanetHero`. Every other component has no runtime dependencies beyond React.
+- Components are independent, so you can copy a single component folder plus `hooks/` and `lib/`
+  if you only need one. The one exception is `BentoGrid`, which also needs `GlowCard/`.
+- Look at the matching section in `src/demo/` for a full working example of each component.
+
+## Project layout
+
+```
+src/
+  kit/            the components; one folder each, exported from kit/index.ts
+    hooks/        useDeviceTier, useScrollProgress, useInView
+    lib/          shared helpers (WhatsApp links, geo maths, WebGL setup)
+  demo/           the playground; one file per batch, sections listed in sections.ts
+public/demo/      placeholder images used by the playground
+scripts/          generate-demo-assets.mjs
+CREDITS.md        where each idea came from, and the licence of each source
+```
 
 ## At a glance
 
@@ -185,6 +223,12 @@ pill on desktop, and it hides while `hideWhileVisible` (your contact section) is
 
 `whatsappHref()` and `normalizeKenyanPhone()` turn `07…`, `01…` and `+254…` numbers into the
 `2547…` format that WhatsApp and Daraja expect.
+
+### Shared hooks
+- `useScrollProgress(ref, cb, { mode })`: 0..1 progress through a section using native scroll.
+  Modes: `sticky` (pinned stages), `pass` (normal content, from mid-screen), `reveal` (starts as
+  the element enters, finishes while it is still in view).
+- `useInView(ref, rootMargin)`: whether an element is on screen.
 
 ## Part 1: from @w.wearebrand
 
@@ -389,30 +433,17 @@ Notes:
 ## Batch 5: quick usage
 
 ```tsx
+<OrbitHero photos={[{ src: '/work1.jpg', alt: 'Kitchen fit-out' }, { src: '/work2.jpg' }]}><h1>We build kitchens</h1></OrbitHero>
+<SplitHero before="Pay" after="anyone." product={<img src="/phone.png" alt="App on a phone" />}><a href="/start">Get started</a></SplitHero>
 <HotspotPicker image={{ src: '/car.jpg', alt: 'Red saloon' }} spots={[{ id: 'paint', label: 'Paint', x: 70, y: 46, items: [{ name: 'Ceramic coating', price: 'KES 45,000' }] }]}
   bookHref={(spot, item) => whatsappHref(phone, `Hi, I'd like ${item.name}`)} />
 <InstantQuote title="Get your price" groups={groups} bookHref={(summary) => whatsappHref(phone, summary)} />  // quote maths in quote.ts
 <CodeInput label="Table code" length={4} onVerify={(code) => api.checkTable(code)} maxAttempts={3} />
 <DotMatrixNumber value="KES 1,240" />   <TickMeter value={8200} max={12000} label="Budget used" />
-<ExplodedView label="Keyboard layers" layers={[{ id: 'case', label: 'Case', content: <img src="/case.png" alt="" /> }, …]} />
-<SkyScroll steps={[{ time: '2:47 AM', title: 'Exam at 9.', sky: ['#05060f', '#14183a'] }, …]} />
-<AgentStatus state={busy ? 'thinking' : 'done'} />
-```
-
-Notes:
-- `CodeInput` is **one** `<input autocomplete="one-time-code" inputmode="numeric">` drawn as boxes. Never split
-  a code over several inputs: it breaks SMS autofill and paste. Always verify codes **on the server** too.
-- `DotWave` only asks for the microphone when the visitor taps its button, and processes audio on the device.
-- `MessageFlood` is a story device. Don't present the messages as real customer data unless they are.
-
-## Batch 5: quick usage
-
-```tsx
-<HotspotPicker image={{ src: '/car.jpg', alt: 'Red saloon' }} spots={[{ id: 'paint', label: 'Paint', x: 70, y: 46, items: [{ name: 'Ceramic coating', price: 'KES 45,000' }] }]}
-  bookHref={(spot, item) => whatsappHref(phone, `Hi, I'd like ${item.name}`)} />
-<InstantQuote title="Get your price" groups={groups} bookHref={(summary) => whatsappHref(phone, summary)} />  // quote maths in quote.ts
-<CodeInput label="Table code" length={4} onVerify={(code) => api.checkTable(code)} maxAttempts={3} />
-<DotMatrixNumber value="KES 1,240" />   <TickMeter value={8200} max={12000} label="Budget used" />
+<DotWave label="Voice wave" allowMic />
+<FlutedGlass background={<div className="h-full bg-gradient-to-br from-orange-400 to-fuchsia-600" />}><PhoneMockup /></FlutedGlass>
+<MessageFlood label="Unanswered enquiries pile up until replies are automated" messages={['Price?', 'Are you open?']}
+  headline="Every lead you don't answer…" resolution={<BookedCard />} />
 <ExplodedView label="Keyboard layers" layers={[{ id: 'case', label: 'Case', content: <img src="/case.png" alt="" /> }, …]} />
 <SkyScroll steps={[{ time: '2:47 AM', title: 'Exam at 9.', sky: ['#05060f', '#14183a'] }, …]} />
 <AgentStatus state={busy ? 'thinking' : 'done'} />
@@ -455,20 +486,31 @@ search previews. When a site built with this kit needs to be found:
 - Add `LocalBusiness` JSON-LD in the server HTML (name, address, phone, hours, price range).
 - Every effect here keeps its words in the DOM (sr-only text, real headings), so pre-rendering picks them up.
 
-### Shared hooks
-- `useScrollProgress(ref, cb, { mode })`: 0..1 progress through a section using native scroll.
-  Modes: `sticky` (pinned stages), `pass` (normal content, from mid-screen), `reveal` (starts as
-  the element enters, finishes while it is still in view).
-- `useInView(ref, rootMargin)`: whether an element is on screen.
+## Contributing
 
-## Rules every new component must follow
+### Rules every new component must follow
 1. **Never take over scrolling.** No scroll-snapping or wheel interception.
 2. **Have a low-tier version.** Check it with `?tier=low`.
 3. **Keep the CTA reachable** during long visual sections.
 4. **Respect `prefers-reduced-motion`.**
 5. **Load heavy code lazily**, only on devices that will use it.
 6. **Stay accessible:** label canvases and SVG maps, use keyboard-operable controls, and give images alt text.
+7. **Write it yourself.** Study other libraries for ideas, but never paste their code. Record the
+   source and its licence in [CREDITS.md](CREDITS.md).
+
+### Adding a component
+1. Create `src/kit/MyComponent/MyComponent.tsx` and export it (and its props type) from `src/kit/index.ts`.
+2. Put pure logic (maths, state rules) in a separate `.ts` file next to it and unit-test it.
+3. Add a numbered section to the playground in `src/demo/` and list it in `sections.ts`.
+4. Add a row to the [At a glance](#at-a-glance) tables and a usage example in this README.
+5. Before opening a pull request, run `npm test`, `npm run lint` and `npm run build`; all three must pass.
 
 ## Testing on real devices
-This laptop (Intel UHD 620) detects as **mid**, which is a realistic target. Also open the
-dev server on a mid-range Android phone: run `npm run dev -- --host` and visit the LAN URL.
+A typical laptop with integrated graphics (e.g. Intel UHD 620) detects as **mid**, which is a
+realistic target. Also open the dev server on a mid-range Android phone: run
+`npm run dev -- --host` and visit the LAN URL.
+
+## License
+
+[MIT](LICENSE). The ideas behind some components come from other designers and libraries; see
+[CREDITS.md](CREDITS.md). No third-party code is included.
