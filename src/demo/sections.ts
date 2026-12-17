@@ -110,6 +110,17 @@ export const GROUPS = [
     ],
   },
   {
+    title: 'From @poojasharmadesigns',
+    blurb: 'Logo-design storytelling: object to mark, the idea behind it, and the mark in the real world.',
+    items: [
+      ['trace-reveal', 'TraceReveal'],
+      ['logo-equation', 'LogoEquation'],
+      ['object-letters', 'ObjectLetters'],
+      ['mockup-stage', 'MockupStage'],
+      ['logo-challenge', 'LogoChallenge'],
+    ],
+  },
+  {
     title: 'Foundations',
     blurb: 'The conversion and performance fixes every page uses.',
     items: [

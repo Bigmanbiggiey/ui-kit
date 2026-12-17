@@ -1,11 +1,12 @@
 # Components Kit
 
 Reusable React components for building one "signature moment" per site that stays fast on
-low-end phones. There are **80 style components** in 79 playground sections: 16 from each of
+low-end phones. There are **85 style components** in 84 playground sections: 16 from each of
 two designers studied on Instagram (@w.wearebrand and @design.techie), 25 from the wider design
 community (Magic UI, Motion Primitives, React Bits, Fancy Components, Cuberto, OFF+BRAND, Codrops),
 13 from four builder accounts (@ose.builds, @hamzahbuilds, @thecreativedudes, @thechriscordero),
-10 big-swing pieces from the research backlog, plus
+10 big-swing pieces from the research backlog, 5 logo-design storytelling pieces from
+@poojasharmadesigns, plus
 **2 foundations** that fix the weaknesses their
 commenters pointed out: no scroll-jacking, device-aware fallbacks, and a call to action that
 is always one tap away.
@@ -185,12 +186,22 @@ to run but are motion that some users find uncomfortable.
 | 78 | `KoiPond` | Koi that swim, follow the cursor and dart to taps (2D canvas) | @ose.builds (3D koi) | Still frame |
 | 79 | `MotionOrb` | Orb follows the pointer, or your hand via opt-in on-device camera motion | @ose.builds (hand-controlled site) | Still orb, no camera |
 
+### Logo design (batch 7): from @poojasharmadesigns
+
+| # | Component | What it is | Seen at | Low-tier version |
+|---|---|---|---|---|
+| 80 | `TraceReveal` | Object photo → marker trace → vector selection box → filled logo with the brand name | Object-to-logo reels | Same (CSS only); reduced motion shows the mark |
+| 81 | `LogoEquation` | "K + bean + cup =" concept card; each ingredient circled in turn, then the mark | "Letter + object" concept reels | Same; reduced motion shows it all |
+| 82 | `ObjectLetters` | Wordmark with objects standing in for letters; optional hover/focus reveal | Letter-from-object concepts | Same |
+| 83 | `MockupStage` | One logo cycling through tote, apron, shop sign, pouch and cup (flat SVG, no photos) | Mockup endings of every reel | Tabs only, no autoplay with reduced motion |
+| 84 | `LogoChallenge` | Logo-a-day grid with progress, the idea per day, and a "request the next one" slot | "100 days 100 logos" and request series | Same |
+
 ### Foundations
 
 | # | Component | What it is |
 |---|---|---|
-| 80 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
-| 81 | `useDeviceTier` | Decides low / mid / high for everything above |
+| 85 | `StickyCTA` | WhatsApp / M-Pesa / booking bar |
+| 86 | `useDeviceTier` | Decides low / mid / high for everything above |
 
 ## Foundations
 
@@ -475,6 +486,23 @@ Notes:
 - `ShaderReveal` images must be same-origin or CORS-enabled (WebGL can't read other sites' images otherwise).
 - `MotionOrb` and `DotWave` only touch the camera/mic after a tap, process on the device, and switch off when scrolled away.
 - `ExploreCanvas` never captures touch scrolling inline; phones get a full-screen `<dialog>` to explore.
+
+## Batch 7: quick usage
+
+```tsx
+<TraceReveal image={{ src: '/avocado.jpg', alt: 'Half an avocado' }} paths={[outlineD, leafD]} viewBox="0 0 400 500" name="Parachichi" />
+<LogoEquation name="Kahawa Kona" parts={[{ label: 'K' }, { label: 'coffee bean', visual: <Bean /> }]} result={<Mark />} />
+<ObjectLetters as="h1" text="mbao" glyphs={{ 3: <LogRings /> }} reveal />
+<MockupStage name="Parachichi" logo={<Mark />} kinds={['tote', 'sign', 'cup']} />   // draw the logo in currentColor
+<LogoChallenge title="100 days, 100 logos" total={100} days={days} requestHref={(d) => whatsappHref(phone, `Logo for day ${d}`)} />
+```
+
+Notes:
+- `TraceReveal` paths must use the photo's coordinates: trace over the photo in Figma/Illustrator at the same
+  size as `viewBox` and export the outline. Join holes (a seed, a counter) into one path; it fills with `evenodd`.
+- Use `TraceReveal`, `LogoEquation` and `MockupStage` together as one case study: the idea, the craft, then the
+  mark in use. They are presentation pieces; keep the brand name and the service in real HTML text nearby.
+- Use your own photos and marks. The playground brands and artwork are invented for the demo.
 
 ## AI search and crawlers (read before shipping)
 

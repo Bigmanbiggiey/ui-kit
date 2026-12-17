@@ -71,6 +71,26 @@ Browser-API guidance: *modern-web-guidance* `sms-otp-form` (CodeInput: single in
 | Cursor-following 3D koi | @ose.builds | KoiPond | 2D canvas, procedural spine, no model |
 | Hand-controlled orb | @ose.builds | MotionOrb | Frame-difference motion on 64×48 greyscale, no ML model |
 
+## Batch 7: logo designer on Instagram (studied 2026-12-17)
+
+[@poojasharmadesigns](https://www.instagram.com/poojasharmadesigns/) (Pooja Sharma, graphic designer; logos for
+startups and brands). We collected all 641 reels on the profile and opened the 15 most-watched and recent ones
+(about 3.6M views for the top one). Every reel follows the same structure, and we rebuilt that structure, not her logos:
+
+| What the reels do | Built as |
+|---|---|
+| A hand holds an everyday object; a marker outline is traced over it, a vector selection box appears, and the object becomes the logo | TraceReveal |
+| A concept card: brand name, then "G + chai glass", "S + M + lotus", "Coffee bean + swan", each ingredient circled | LogoEquation |
+| Letters replaced by objects (cashews as letters, a monument as a word) and Devanagari strokes inside Latin letters | ObjectLetters |
+| Every reveal ends on mockups: aprons, totes, shop signs, coffee pouches, cups | MockupStage |
+| Series formats: "100 days 100 logos" and "Day N of designing logos based on YOUR requests" | LogoChallenge |
+
+Skills seen: concept-first logo design (letterform + object fusion), vector tracing (pen tool, Bézier handles),
+bilingual (Hindi/English) letterforms, colour per industry, brand mockups, and short "POV: you're a designer"
+hooks with a clear CTA (contact form, "logos from $300", "drop your requests").
+Only ideas and formats were taken. No artwork, footage or captions were copied, and the playground brands
+are invented.
+
 ## Researched but not built yet
 
 Nothing from the backlog is left. New ideas go here as they come in.
